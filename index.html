@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07152f">
+<title>A little surprise for Riiii 💙</title>
+<style>
+:root{color-scheme:dark;--navy:#061329;--blue:#123c75;--glow:#83c8ff;--white:#edf6ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,"Times New Roman",serif;color:var(--white);background:radial-gradient(ellipse at 50% 5%,#173d70 0%,#0b2348 38%,#061329 78%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 12% 18%,#d8efff 50%,transparent 60%),radial-gradient(1px 1px at 78% 22%,#fff 50%,transparent 60%),radial-gradient(2px 2px at 62% 68%,#9bd4ff 50%,transparent 60%),radial-gradient(1px 1px at 28% 78%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 90% 83%,#c9e8ff 50%,transparent 60%);opacity:.8}
+main{width:min(92%,680px);margin:auto;min-height:100vh;display:grid;place-items:center;padding:42px 0;position:relative}
+.panel{text-align:center;width:100%;padding:clamp(24px,6vw,48px);border:1px solid #8acbff45;border-radius:28px;background:linear-gradient(145deg,#15345b9c,#071a35d9);box-shadow:0 18px 70px #0007, inset 0 1px #ffffff18;backdrop-filter:blur(10px)}
+.kicker{letter-spacing:.22em;text-transform:uppercase;color:#9ccfff;font:12px Arial,sans-serif}
+h1{font-size:clamp(38px,9vw,62px);font-weight:normal;margin:14px 0 8px;text-shadow:0 0 25px #79bdff66}
+.sub{color:#c5def7;font:15px Arial,sans-serif;line-height:1.7}
+button{border:1px solid #a8d8ff88;background:linear-gradient(135deg,#2863a3,#123665);color:white;padding:14px 23px;border-radius:999px;font:15px Arial,sans-serif;cursor:pointer;box-shadow:0 8px 28px #0005;transition:.2s}
+button:hover{transform:translateY(-2px);box-shadow:0 10px 30px #5daeff35}
+.envelope{width:150px;height:100px;margin:30px auto 24px;position:relative;background:#4d86bd;border-radius:8px;box-shadow:0 12px 28px #0005;cursor:pointer;transition:.3s}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(140deg,transparent 49%,#a8d8ff 50%,transparent 51%),linear-gradient(220deg,transparent 49%,#c5e7ff 50%,transparent 51%);opacity:.9}
+.envelope:after{content:"";position:absolute;left:0;right:0;top:0;margin:auto;width:0;height:0;border-left:75px solid transparent;border-right:75px solid transparent;border-top:58px solid #8fc8f3;transform-origin:top;transition:.5s;filter:drop-shadow(0 2px 2px #17385a)}
+.envelope.open:after{transform:rotateX(180deg);border-top-color:#b7e0ff}
+.letter{display:none;text-align:left;margin-top:28px;padding:clamp(20px,5vw,34px);border-radius:18px;background:#edf6ff;color:#183251;box-shadow:0 12px 35px #0004;line-height:1.8;font-size:17px;animation:rise .7s ease both}
+.letter.show{display:block}
+.letter h2{text-align:center;color:#1c568b;font-weight:normal;font-size:30px;margin:0 0 18px}
+.letter p{margin:0 0 15px}
+.sign{text-align:center;color:#245f94;margin-top:24px;font-style:italic}
+.hidden{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+footer{font:11px Arial,sans-serif;color:#a9c9e8aa;margin-top:24px;letter-spacing:.08em}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="panel">
+  <div class="kicker">a tiny birthday surprise</div>
+  <h1>Hey, Riiii 💙</h1>
+  <p class="sub" id="intro">Someone has a little something to tell you.<br>Tap the envelope when you're ready.</p>
+  <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open birthday letter"></div>
+  <button id="openBtn">Open your surprise ✨</button>
+  <article class="letter" id="letter" aria-live="polite">
+    <h2>Happy Birthday, Riiii! 🎂</h2>
+    <p>First of all, I hope you get unlimited sleep today because honestly, that's probably the greatest gift anyone could give you. 😭</p>
+    <p>It's funny how we've known each other for just 2–3 months, but somehow we've become such good friends. Your stupid jokes, random conversations and all the nonsense we talk about have genuinely made these days better.</p>
+    <p>I don't know how you managed to become such a good friend in such a short time, but I'm actually glad we met.</p>
+    <p>I hope this year brings you lots of happiness, success, good memories and obviously enough sleep to satisfy your sleeping addiction. 😂</p>
+    <p>Stay the same annoying, funny person you are. Don't ever lose that humour.</p>
+    <p><strong>And one last thing...</strong></p>
+    <p>Even though we're miles apart, I'm genuinely happy to have you as a friend. I hope this friendship keeps getting better.</p>
+    <p class="sign">Happy Birthday once again, Riiii! 🫶<br>— From your equally questionable friend 💙</p>
+  </article>
+  <footer>MADE WITH A LITTLE BLUE AND A LOT OF FRIENDSHIP</footer>
+</section>
+</main>
+<script>
+const env=document.getElementById('envelope'), btn=document.getElementById('openBtn'), letter=document.getElementById('letter'), intro=document.getElementById('intro');
+function openLetter(){env.classList.add('open');letter.classList.add('show');btn.classList.add('hidden');intro.textContent='A little message, just for you 💙';}
+btn.addEventListener('click',openLetter);env.addEventListener('click',openLetter);env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});
+</script>
+</body>
+</html>
